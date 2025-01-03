@@ -1,0 +1,195 @@
+name: Autograding Tests
+'on':
+  - push
+  - repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+      - name: Resolve Project Maven Dependencies
+        run: test -f pom.xml && mvn dependency:go-offline dependency:resolve-plugins || true
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Test Constructor Invalid Args 1
+        id: test-constructor-invalid-args-1
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Constructor Invalid Args 1
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testConstructorInvalidArgs1 test
+          timeout: 10
+          max-score: 5
+      - name: Test Constructor Invalid Args 2
+        id: test-constructor-invalid-args-2
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Constructor Invalid Args 2
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testConstructorInvalidArgs2 test
+          timeout: 10
+          max-score: 5
+      - name: Test Constructor Valid Arg
+        id: test-constructor-valid-arg
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Constructor Valid Arg
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testConstructorValidArg test
+          timeout: 10
+          max-score: 5
+      - name: Test Add Within Capacity
+        id: test-add-within-capacity
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Add Within Capacity
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testAddWithinCapacity test
+          timeout: 10
+          max-score: 5
+      - name: Test Add With Exceeding Capacity
+        id: test-add-with-exceeding-capacity
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Add With Exceeding Capacity
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testAddWithExceedingCapacity test
+          timeout: 10
+          max-score: 5
+
+      - name: Test Remove With Invalid Index
+        id: test-remove-with-invalid-index
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Remove With Invalid Index
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testRemoveWithInvalidIndex test
+          timeout: 10
+          max-score: 5
+      - name: Test Remove With Valid Index
+        id: test-remove-with-valid-index
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Remove With Valid Index
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testRemoveWithValidIndex test
+          timeout: 10
+          max-score: 5
+      - name: Test Remove For All Elements Ensure Non Zero Size
+        id: test-remove-for-all-elements-ensure-non-zero-size
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Remove For All Elements Ensure Non Zero Size
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testRemoveForAllElementsEnsureNonZeroSize test
+          timeout: 10
+          max-score: 5
+      - name: Test Put With Invalid Index
+        id: test-put-with-invalid-index
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Put With Invalid Index
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testPutWithInvalidIndex test
+          timeout: 10
+          max-score: 5
+      - name: Test Put With Valid Index
+        id: test-put-with-valid-index
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Put With Valid Index
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testPutWithValidIndex test
+          timeout: 10
+          max-score: 5
+
+      - name: Test Get With Invalid Index
+        id: test-get-with-invalid-index
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Get With Invalid Index
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testGetWithInvalidIndex test
+          timeout: 10
+          max-score: 6
+      - name: Test Get With Valid Index Null Value
+        id: test-get-with-valid-index-null-value
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Get With Valid Index Null Value
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testGetWithValidIndexNullValue test
+          timeout: 10
+          max-score: 6
+      - name: Test Get With Valid Index Non Null Value
+        id: test-get-with-valid-index-non-null-value
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Get With Valid Index Non Null Value
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testGetWithValidIndexNonNullValue test
+          timeout: 10
+          max-score: 6
+      - name: Test To String Without Nulls
+        id: test-to-string-without-nulls
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test To String Without Nulls
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testToStringWithoutNulls test
+          timeout: 10
+          max-score: 6
+      - name: Test To String With Nulls
+        id: test-to-string-with-nulls
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test To String With Nulls
+          setup-command: mvn compile
+          command: mvn -Dtest=DynamicArrayImplTest#testToStringWithNulls test
+          timeout: 10
+          max-score: 6
+
+      - name: Test Checkstyle
+        id: test-checkstyle
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test Checkstyle
+          setup-command: ''
+          command: mvn checkstyle:check
+          timeout: 10
+          max-score: 20
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          TEST-CONSTRUCTOR-INVALID-ARGS-1_RESULTS: "${{steps.test-constructor-invalid-args-1.outputs.result}}"
+          TEST-CONSTRUCTOR-INVALID-ARGS-2_RESULTS: "${{steps.test-constructor-invalid-args-2.outputs.result}}"
+          TEST-CONSTRUCTOR-VALID-ARG_RESULTS: "${{steps.test-constructor-valid-arg.outputs.result}}"
+          TEST-ADD-WITHIN-CAPACITY_RESULTS: "${{steps.test-add-within-capacity.outputs.result}}"
+          TEST-ADD-WITH-EXCEEDING-CAPACITY_RESULTS: "${{steps.test-add-with-exceeding-capacity.outputs.result}}"
+          TEST-REMOVE-WITH-INVALID-INDEX_RESULTS: "${{steps.test-remove-with-invalid-index.outputs.result}}"
+          TEST-REMOVE-WITH-VALID-INDEX_RESULTS: "${{steps.test-remove-with-valid-index.outputs.result}}"
+          TEST-REMOVE-FOR-ALL-ELEMENTS-ENSURE-NON-ZERO-SIZE_RESULTS: "${{steps.test-remove-for-all-elements-ensure-non-zero-size.outputs.result}}"
+          TEST-PUT-WITH-INVALID-INDEX_RESULTS: "${{steps.test-put-with-invalid-index.outputs.result}}"
+          TEST-PUT-WITH-VALID-INDEX_RESULTS: "${{steps.test-put-with-valid-index.outputs.result}}"
+          TEST-GET-WITH-INVALID-INDEX_RESULTS: "${{steps.test-get-with-invalid-index.outputs.result}}"
+          TEST-GET-WITH-VALID-INDEX-NULL-VALUE_RESULTS: "${{steps.test-get-with-valid-index-null-value.outputs.result}}"
+          TEST-GET-WITH-VALID-INDEX-NON-NULL-VALUE_RESULTS: "${{steps.test-get-with-valid-index-non-null-value.outputs.result}}"
+          TEST-TO-STRING-WITHOUT-NULLS_RESULTS: "${{steps.test-to-string-without-nulls.outputs.result}}"
+          TEST-TO-STRING-WITH-NULLS_RESULTS: "${{steps.test-to-string-with-nulls.outputs.result}}"
+          TEST-CHECKSTYLE_RESULTS: "${{steps.test-checkstyle.outputs.result}}"
+        with:
+          runners: test-constructor-invalid-args-1,test-constructor-invalid-args-2,test-constructor-valid-arg,test-add-within-capacity,test-add-with-exceeding-capacity,test-remove-with-invalid-index,test-remove-with-valid-index,test-remove-for-all-elements-ensure-non-zero-size,test-put-with-invalid-index,test-put-with-valid-index,test-get-with-invalid-index,test-get-with-valid-index-null-value,test-get-with-valid-index-non-null-value,test-to-string-without-nulls,test-to-string-with-nulls,test-checkstyle
