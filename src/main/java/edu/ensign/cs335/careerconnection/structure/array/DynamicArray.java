@@ -12,7 +12,7 @@ public interface DynamicArray<T> {
      * @param element The element to add.
      * @return The position of the element within the array.
      */
-    int add(final T element);
+    int add(T element);
 
     /**
      * Removes an element from the array at the provided index and returns it.  NOTE: As the element at the index is removed,
@@ -21,7 +21,7 @@ public interface DynamicArray<T> {
      * @param index The position in the array.  Be sure to watch and throw appropriate exception if it is outside the capacity.
      * @return The value of the element T at the given index OR null if nothing at the given index.
      */
-    T remove(final int index);
+    T remove(int index);
 
     /**
      * Replace or add an element T at the specified index.  If there is already an element at the given index, overwrite the value.
@@ -30,7 +30,7 @@ public interface DynamicArray<T> {
      * @param index The position at which to place the element.
      * @param element The element T to place at the given index.
      */
-    void put(final int index, T element);
+    void put(int index, T element);
 
     /**
      * Returns the element at the given index (but does not remove it from the Array).  If the index it outside the
@@ -38,7 +38,7 @@ public interface DynamicArray<T> {
      * @param index The index of the element to return.
      * @return The element T
      */
-    T get(final int index);
+    T get(int index);
 
     /**
      * Returns the total number of elements T currently contained in the dynamic array.
@@ -59,8 +59,8 @@ public interface DynamicArray<T> {
     boolean isEmpty();
 
     /**
-     * Returns the String representation of the Array in the format of:
-     * [Val1], [Val2], [Val3],..., [ValN]
+     * Returns a String representation of the array.
+     * @return a string with all array contents
      */
     String toString();
 }
